@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Remotion Animation Encyclopedia · Interactive Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #0b0e14;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            color: #e2e8f0;
+            padding: 2rem 1.5rem;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 2rem 0 1.5rem;
+            border-bottom: 1px solid #1e293b;
+            margin-bottom: 2rem;
+        }
+        .header h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #60a5fa, #a78bfa, #f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+        .header .subtitle {
+            color: #94a3b8;
+            font-size: 1.1rem;
+            margin-top: 0.3rem;
+        }
+        .header .badge {
+            display: inline-block;
+            background: #1e293b;
+            padding: 0.2rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: #94a3b8;
+            margin-top: 0.5rem;
+        }
+
+        /* Intro */
+        .intro {
+            background: #111827;
+            border-radius: 16px;
+            padding: 1.5rem 2rem;
+            margin-bottom: 2rem;
+            border-left: 4px solid #60a5fa;
+            border: 1px solid #1e293b;
+        }
+        .intro p {
+            color: #cbd5e1;
+            margin-bottom: 0.5rem;
+        }
+        .intro .highlight {
+            color: #facc15;
+            font-weight: 500;
+        }
+        .intro code {
+            background: #1e293b;
+            padding: 0.1rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            color: #a7f3d0;
+        }
+
+        /* Category Grid */
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .category-card {
+            background: #111827;
+            border-radius: 16px;
+            border: 1px solid #1e293b;
+            overflow: hidden;
+            transition: 0.2s;
+        }
+        .category-card:hover {
+            border-color: #334155;
+            transform: translateY(-2px);
+        }
+
+        .category-header {
+            padding: 0.8rem 1.2rem;
+            background: #1a2332;
+            border-bottom: 1px solid #1e293b;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .category-header h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #f1f5f9;
+        }
+        .category-header .count {
+            font-size: 0.7rem;
+            color: #64748b;
+            background: #0b0e14;
+            padding: 0.1rem 0.6rem;
+            border-radius: 12px;
+        }
+
+        .category-body {
+            padding: 0.8rem 1.2rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem 0.6rem;
+        }
+
+        .tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            padding: 0.15rem 0.7rem;
+            border-radius: 12px;
+            background: #1e293b;
+            color: #cbd5e1;
+            border: 1px solid #2d3a4b;
+            cursor: default;
+            transition: 0.15s;
+        }
+        .tag:hover {
+            background: #2d3a4b;
+            color: #f1f5f9;
+            border-color: #4b5b6e;
+        }
+        .tag.demo-tag {
+            background: #1a2a3a;
+            border-color: #2a4a6a;
+            color: #93c5fd;
+            cursor: pointer;
+        }
+        .tag.demo-tag:hover {
+            background: #1a3a5a;
+            border-color: #60a5fa;
+        }
+
+        /* Featured / Core Section */
+        .core-section {
+            background: #0f172a;
+            border-radius: 16px;
+            padding: 1.5rem 2rem;
+            margin: 2rem 0;
+            border: 1px solid #1e293b;
+        }
+        .core-section h2 {
+            font-size: 1.4rem;
+            color: #f1f5f9;
+            margin-bottom: 0.8rem;
+        }
+        .core-section .core-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem 1.2rem;
+        }
+        .core-grid .core-item {
+            background: #1a2332;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: #94a3b8;
+            border: 1px solid #2d3a4b;
+        }
+        .core-grid .core-item code {
+            color: #a7f3d0;
+            background: transparent;
+        }
+
+        /* For Telugu WebTech section */
+        .youtube-section {
+            background: #1a1a2e;
+            border-radius: 16px;
+            padding: 1.5rem 2rem;
+            margin: 2rem 0;
+            border-left: 4px solid #f472b6;
+            border: 1px solid #2d2a4a;
+        }
+        .youtube-section h2 {
+            color: #f1f5f9;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+        .youtube-section p {
+            color: #cbd5e1;
+            margin-bottom: 0.5rem;
+        }
+        .youtube-section ol {
+            margin-left: 1.5rem;
+            color: #cbd5e1;
+        }
+        .youtube-section ol li {
+            margin-bottom: 0.2rem;
+        }
+        .youtube-section .highlight {
+            color: #facc15;
+        }
+
+        /* Demo result box */
+        .demo-result {
+            background: #0b0e14;
+            border-radius: 12px;
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            border: 1px solid #1e293b;
+            min-height: 3.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+            color: #94a3b8;
+            transition: 0.2s;
+        }
+        .demo-result.active {
+            border-color: #60a5fa;
+            color: #e2e8f0;
+        }
+        .demo-result .demo-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem 1rem;
+            align-items: center;
+            justify-content: center;
+        }
+        .demo-result .demo-content .emoji-big {
+            font-size: 2.5rem;
+        }
+
+        .demo-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin: 0.8rem 0;
+        }
+        .demo-btn {
+            background: #1e293b;
+            border: 1px solid #334155;
+            color: #e2e8f0;
+            padding: 0.3rem 1.2rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .demo-btn:hover {
+            background: #2d3a4b;
+            border-color: #4b5b6e;
+        }
+        .demo-btn.primary {
+            background: #1a3a5a;
+            border-color: #2563eb;
+            color: #93c5fd;
+        }
+        .demo-btn.primary:hover {
+            background: #1a4a7a;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 2rem 0 1rem;
+            border-top: 1px solid #1e293b;
+            margin-top: 2rem;
+            color: #64748b;
+            font-size: 0.85rem;
+        }
+        .footer a {
+            color: #60a5fa;
+            text-decoration: none;
+        }
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 650px) {
+            body { padding: 1rem; }
+            .header h1 { font-size: 2rem; }
+            .category-grid { grid-template-columns: 1fr; }
+            .intro, .core-section, .youtube-section { padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- Header -->
+    <div class="header">
+        <h1>🎬 Remotion Animation Encyclopedia</h1>
+        <div class="subtitle">30 categories · 200+ animation styles · built with React</div>
+        <div class="badge">⚡ React + Frame-based Animation Engine</div>
+    </div>
+
+    <!-- Intro -->
+    <div class="intro">
+        <p>
+            <span class="highlight">Remotion</span> doesn't provide hundreds of predefined animations.
+            Instead, it gives you <strong>animation primitives</strong> —
+            <code>useCurrentFrame()</code>, <code>interpolate()</code>, <code>spring()</code>,
+            <code>Sequence</code>, easing functions — from which you can build <strong>any</strong> motion effect.
+        </p>
+        <p style="font-size:0.9rem; color:#94a3b8; margin-top:0.3rem;">
+            👇 Click on any <span class="highlight">demo tag</span> to see a live animation preview.
+        </p>
+    </div>
+
+    <!-- Demo Result Area -->
+    <div class="demo-result" id="demoResult">
+        <span>Click a <strong style="color:#93c5fd;">demo tag</strong> above to preview the animation</span>
+    </div>
+
+    <!-- Category Grid -->
+    <div class="category-grid" id="categoryGrid">
+        <!-- Categories will be injected by JS -->
+    </div>
+
+    <!-- Core Remotion Features -->
+    <div class="core-section">
+        <h2>🧩 Core Remotion Primitives</h2>
+        <div class="core-grid">
+            <span class="core-item"><code>useCurrentFrame()</code> — frame counter</span>
+            <span class="core-item"><code>interpolate()</code> — value mapping</span>
+            <span class="core-item"><code>spring()</code> — physics-based</span>
+            <span class="core-item"><code>Sequence</code> — timeline control</span>
+            <span class="core-item">Custom easing</span>
+            <span class="core-item">Image/Video/Audio/SVG</span>
+            <span class="core-item">Parameterized compositions</span>
+            <span class="core-item">MP4 · GIF · WebM · image sequences</span>
+            <span class="core-item">Remotion Player · Studio</span>
+            <span class="core-item">Serverless rendering</span>
+        </div>
+    </div>
+
+    <!-- For Telugu WebTech -->
+    <div class="youtube-section">
+        <h2>📺 For your YouTube channel (Telugu WebTech)</h2>
+        <p>Build animated programming tutorials — <span class="highlight">master these in order:</span></p>
+        <ol>
+            <li>Frame-based animation (<code>useCurrentFrame()</code>)</li>
+            <li><code>interpolate()</code></li>
+            <li><code>spring()</code></li>
+            <li><code>Sequence</code></li>
+            <li>Fade · Slide · Scale · Rotate</li>
+            <li>Typewriter &amp; terminal effects</li>
+            <li>SVG logo animations</li>
+            <li>Motion graphics (progress bars, counters)</li>
+            <li>Scene transitions</li>
+            <li>Building reusable animation components</li>
+        </ol>
+        <p style="margin-top:0.5rem; color:#94a3b8; font-size:0.9rem;">
+            Once you understand those foundations, you'll recreate styles from Fireship, ByteByteGo, and modern tech explainers — all with reusable React components.
+        </p>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        Built with ❤️ for <a href="#" target="_blank">Telugu WebTech</a> ·
+        Data from <a href="https://www.remotion.dev" target="_blank">Remotion</a> ·
+        Interactive demo with vanilla JS
+    </div>
+
+</div>
+
+<script>
+    // ============================================================
+    // DATA — 30 categories with their animation tags
+    // ============================================================
+    const categories = [
+        {
+            id: 1,
+            name: "Entrance Animations",
+            count: 20,
+            tags: [
+                "Fade In", "Slide Left", "Slide Right", "Slide Up", "Slide Down",
+                "Zoom In", "Zoom Out", "Scale Up", "Scale Down", "Rotate In",
+                "Flip In X", "Flip In Y", "Swing In", "Pop In", "Bounce In",
+                "Elastic In", "Blur to Clear", "Grow from Center", "Reveal from Left",
+                "Reveal from Right", "Reveal from Top", "Reveal from Bottom"
+            ]
+        },
+        {
+            id: 2,
+            name: "Exit Animations",
+            count: 8,
+            tags: [
+                "Fade Out", "Slide Out", "Zoom Out", "Rotate Out",
+                "Shrink", "Blur Out", "Flip Out", "Bounce Out"
+            ]
+        },
+        {
+            id: 3,
+            name: "Text Animations",
+            count: 16,
+            tags: [
+                "Typewriter", "Word-by-word reveal", "Letter-by-letter reveal",
+                "Character scrambling", "Text highlight", "Underline animation",
+                "Cursor blink", "Marker effect", "Neon glow", "Gradient animation",
+                "Wave text", "Bounce text", "Rotating letters", "Text tracking animation",
+                "Split text animation", "Text morph"
+            ]
+        },
+        {
+            id: 4,
+            name: "Position Animations",
+            count: 9,
+            tags: [
+                "Move Left", "Move Right", "Move Up", "Move Down", "Diagonal",
+                "Circular", "Spiral", "Zig-zag", "Orbit", "Follow Path"
+            ]
+        },
+        {
+            id: 5,
+            name: "Scale Animations",
+            count: 7,
+            tags: [
+                "Grow", "Shrink", "Pulse", "Heartbeat", "Bounce Scale",
+                "Elastic Scale", "Continuous Zoom"
+            ]
+        },
+        {
+            id: 6,
+            name: "Rotation Animations",
+            count: 8,
+            tags: [
+                "Rotate 360°", "Infinite Rotation", "Reverse Rotation",
+                "Swing", "Pendulum", "Shake", "Wiggle", "Spin"
+            ]
+        },
+        {
+            id: 7,
+            name: "Opacity Animations",
+            count: 5,
+            tags: [
+                "Fade In", "Fade Out", "Blink", "Flash", "Flicker"
+            ]
+        },
+        {
+            id: 8,
+            name: "Transform Animations",
+            count: 7,
+            tags: [
+                "Translate", "Rotate", "Scale", "Skew", "Perspective",
+                "3D Rotate", "3D Flip"
+            ]
+        },
+        {
+            id: 9,
+            name: "Spring Animations",
+            count: 8,
+            tags: [
+                "Bounce", "Elastic", "Smooth Spring", "Heavy Spring",
+                "Snappy Spring", "Slow Spring", "Overshoot", "Undershoot"
+            ]
+        },
+        {
+            id: 10,
+            name: "Timing Animations",
+            count: 8,
+            tags: [
+                "Delay", "Pause", "Speed Up", "Slow Down", "Reverse",
+                "Repeat", "Loop", "Ping Pong"
+            ]
+        },
+        {
+            id: 11,
+            name: "Easing Functions",
+            count: 12,
+            tags: [
+                "Linear", "Ease In", "Ease Out", "Ease In Out",
+                "Cubic", "Quart", "Quint", "Expo", "Back", "Bounce",
+                "Elastic", "Custom Bezier"
+            ]
+        },
+        {
+            id: 12,
+            name: "Color Animations",
+            count: 4,
+            tags: [
+                "Background color", "Text color", "Border color",
+                "Gradient animation", "Rainbow animation"
+            ]
+        },
+        {
+            id: 13,
+            name: "Shape Animations",
+            count: 6,
+            tags: [
+                "Rectangle", "Circle", "Polygon", "SVG", "Icons", "Logos"
+            ]
+        },
+        {
+            id: 14,
+            name: "SVG Animations",
+            count: 4,
+            tags: [
+                "Path Drawing", "Stroke Reveal", "Fill Reveal",
+                "Logo Drawing", "Signature Animation"
+            ]
+        },
+        {
+            id: 15,
+            name: "Image Animations",
+            count: 8,
+            tags: [
+                "Ken Burns Effect", "Pan", "Zoom", "Tilt", "Rotate",
+                "Fade", "Blur", "Mask Reveal"
+            ]
+        },
+        {
+            id: 16,
+            name: "Video Animations",
+            count: 5,
+            tags: [
+                "Cross Fade", "Scale Video", "Slide Video",
+                "Picture in Picture", "Split Screen"
+            ]
+        },
+        {
+            id: 17,
+            name: "Audio Features",
+            count: 6,
+            tags: [
+                "Fade In", "Fade Out", "Volume Animation",
+                "Audio Delay", "Audio Sync", "Multiple Audio Tracks"
+            ]
+        },
+        {
+            id: 18,
+            name: "Camera Effects",
+            count: 6,
+            tags: [
+                "Pan", "Tilt", "Dolly", "Zoom", "Orbit", "Camera Shake"
+            ]
+        },
+        {
+            id: 19,
+            name: "Motion Graphics",
+            count: 7,
+            tags: [
+                "Loading bars", "Progress bars", "Pie charts",
+                "Circular progress", "Timelines", "Counters", "Animated numbers"
+            ]
+        },
+        {
+            id: 20,
+            name: "UI Animations",
+            count: 6,
+            tags: [
+                "Button Hover", "Button Click", "Ripple", "Card Flip",
+                "Modal Popup", "Toast Animation"
+            ]
+        },
+        {
+            id: 21,
+            name: "Background Effects",
+            count: 8,
+            tags: [
+                "Floating particles", "Snow", "Rain", "Fire",
+                "Smoke", "Stars", "Bubbles", "Confetti"
+            ]
+        },
+        {
+            id: 22,
+            name: "Data Visualization",
+            count: 4,
+            tags: [
+                "Bar Chart", "Pie Chart", "Line Chart", "Area Chart", "Animated Graphs"
+            ]
+        },
+        {
+            id: 23,
+            name: "3D Effects",
+            count: 5,
+            tags: [
+                "Perspective", "Card Flip", "Cube Rotation",
+                "Carousel", "Isometric Views"
+            ]
+        },
+        {
+            id: 24,
+            name: "Mask Effects",
+            count: 5,
+            tags: [
+                "Circle Reveal", "Rectangle Reveal", "Wipe",
+                "Radial Reveal", "Iris Effect"
+            ]
+        },
+        {
+            id: 25,
+            name: "Transition Effects",
+            count: 10,
+            tags: [
+                "Fade", "Slide", "Wipe", "Push", "Zoom", "Flip",
+                "Iris", "Clock Wipe", "Dissolve", "Page Turn"
+            ]
+        },
+        {
+            id: 26,
+            name: "Common YouTube Effects",
+            count: 10,
+            tags: [
+                "Lower Thirds", "Subscribe Button", "Bell Notification",
+                "Like Animation", "Comment Popup", "Share Animation",
+                "Logo Reveal", "Intro", "Outro", "Call To Action"
+            ]
+        },
+        {
+            id: 27,
+            name: "Coding Video Effects",
+            count: 11,
+            tags: [
+                "Terminal Typing", "VS Code Window", "Cursor Movement",
+                "Code Highlight", "Line Highlight", "Error Popup",
+                "Console Output", "Folder Tree Animation", "File Explorer Animation",
+                "Browser Window", "API Flow", "Database Animation"
+            ]
+        },
+        {
+            id: 28,
+            name: "Infographic Animations",
+            count: 7,
+            tags: [
+                "Timeline", "Roadmap", "Flowchart", "Tree",
+                "Mind Map", "Network Graph", "Architecture Diagram"
+            ]
+        },
+        {
+            id: 29,
+            name: "Advanced Combinations",
+            count: 8,
+            tags: [
+                "Fade + Scale", "Slide + Blur", "Rotate + Scale",
+                "Bounce + Opacity", "Typewriter + Cursor",
+                "Zoom + Rotation", "Shake + Color", "Reveal + Glow"
+            ]
+        },
+        {
+            id: 30,
+            name: "Core Remotion Features",
+            count: 10,
+            tags: [
+                "React functional components",
+                "useCurrentFrame()",
+                "spring()",
+                "interpolate()",
+                "Sequence",
+                "Custom easing",
+                "Image/Video/Audio/SVG",
+                "Parameterized compositions",
+                "MP4/GIF/WebM rendering",
+                "Remotion Player / Studio"
+            ]
+        }
+    ];
+
+    // ============================================================
+    // BUILD CARDS
+    // ============================================================
+    const grid = document.getElementById('categoryGrid');
+    const demoResult = document.getElementById('demoResult');
+
+    function getDemoEmoji(tag) {
+        const map = {
+            "Fade In": "🌅", "Fade Out": "🌇", "Slide Left": "⬅️", "Slide Right": "➡️",
+            "Slide Up": "⬆️", "Slide Down": "⬇️", "Zoom In": "🔍➕", "Zoom Out": "🔍➖",
+            "Scale Up": "📈", "Scale Down": "📉", "Rotate In": "🔄", "Flip In X": "🪞",
+            "Bounce In": "🏀", "Elastic In": "🌀", "Blur to Clear": "👁️",
+            "Typewriter": "⌨️", "Cursor blink": "▌", "Neon glow": "💡",
+            "Wave text": "🌊", "Bounce text": "🏐", "Rotating letters": "🔠",
+            "Pulse": "💓", "Heartbeat": "❤️‍🔥", "Shake": "📳", "Wiggle": "〰️",
+            "Spin": "🌀", "Blink": "👀", "Flash": "⚡", "Flicker": "🕯️",
+            "Rainbow animation": "🌈", "Confetti": "🎊", "Snow": "❄️", "Fire": "🔥",
+            "Stars": "⭐", "Bubbles": "🫧", "Terminal Typing": "💻",
+            "VS Code Window": "📝", "Code Highlight": "🎯", "Error Popup": "❌",
+            "Subscribe Button": "🔔", "Like Animation": "👍", "Logo Reveal": "🏷️",
+            "Progress bars": "📊", "Counters": "🔢", "Loading bars": "⏳",
+            "Path Drawing": "✏️", "Stroke Reveal": "🖌️",
+            "Ken Burns Effect": "🖼️", "Pan": "📷",
+            "Button Hover": "🖱️", "Card Flip": "🃏", "Modal Popup": "📋",
+            "Fade + Scale": "✨", "Slide + Blur": "🌫️", "Rotate + Scale": "🌀📈",
+            "Bounce + Opacity": "🏀👻", "Typewriter + Cursor": "⌨️▌",
+            "Zoom + Rotation": "🔍🔄", "Shake + Color": "📳🎨", "Reveal + Glow": "💫"
+        };
+        return map[tag] || "🎬";
+    }
+
+    function getDemoDescription(tag) {
+        const desc = {
+            "Fade In": "Opacity goes from 0 to 1 over time",
+            "Slide Left": "Element moves from right to left",
+            "Slide Right": "Element moves from left to right",
+            "Slide Up": "Element moves from bottom to top",
+            "Slide Down": "Element moves from top to bottom",
+            "Zoom In": "Scale goes from 0 to 1 (grows)",
+            "Zoom Out": "Scale goes from 1 to 0 (shrinks)",
+            "Scale Up": "Element scales up (grows larger)",
+            "Scale Down": "Element scales down (grows smaller)",
+            "Rotate In": "Element rotates from 0° to 360°",
+            "Flip In X": "Element flips horizontally",
+            "Flip In Y": "Element flips vertically",
+            "Swing In": "Element swings into place",
+            "Pop In": "Quick scale + opacity pop",
+            "Bounce In": "Bounces in from zero",
+            "Elastic In": "Elastic overshoot effect",
+            "Blur to Clear": "Blur filter transitions to clear",
+            "Grow from Center": "Element grows from center out",
+            "Reveal from Left": "Wipe reveal from left",
+            "Reveal from Right": "Wipe reveal from right",
+            "Reveal from Top": "Wipe reveal from top",
+            "Reveal from Bottom": "Wipe reveal from bottom",
+            "Typewriter": "Characters appear one by one",
+            "Word-by-word reveal": "Words appear sequentially",
+            "Letter-by-letter reveal": "Letters appear one by one",
+            "Cursor blink": "Cursor blinks at end of text",
+            "Neon glow": "Text glows like neon",
+            "Wave text": "Text bounces in a wave pattern",
+            "Bounce text": "Text bounces up and down",
+            "Rotating letters": "Each letter rotates individually",
+            "Pulse": "Scale pulses in and out",
+            "Heartbeat": "Beats like a heart",
+            "Shake": "Shakes back and forth",
+            "Wiggle": "Wiggles side to side",
+            "Spin": "Continuous rotation",
+            "Blink": "Opacity toggles on and off",
+            "Flash": "Quick brightness flash",
+            "Flicker": "Random opacity flicker",
+            "Rainbow animation": "Colors cycle through rainbow",
+            "Confetti": "Confetti particles fall",
+            "Snow": "Snow particles fall",
+            "Fire": "Fire particle effect",
+            "Stars": "Twinkling stars",
+            "Bubbles": "Floating bubbles",
+            "Terminal Typing": "Terminal-style typing effect",
+            "VS Code Window": "VS Code-like window animation",
+            "Code Highlight": "Code lines highlight sequentially",
+            "Error Popup": "Error message popup",
+            "Subscribe Button": "Subscribe button with bell",
+            "Like Animation": "Like button with heart pop",
+            "Logo Reveal": "Logo fades and scales in",
+            "Progress bars": "Animated progress bar filling up",
+            "Counters": "Numbers count up from zero",
+            "Loading bars": "Loading bar with animation",
+            "Path Drawing": "SVG path draws in",
+            "Stroke Reveal": "Stroke appears along path",
+            "Ken Burns Effect": "Slow pan and zoom on image",
+            "Pan": "Image pans left/right",
+            "Button Hover": "Button animates on hover",
+            "Card Flip": "Card flips to reveal back",
+            "Modal Popup": "Modal scales and fades in",
+            "Fade + Scale": "Combined fade and scale",
+            "Slide + Blur": "Slide with blur effect",
+            "Rotate + Scale": "Rotate and scale together",
+            "Bounce + Opacity": "Bounce with opacity change",
+            "Typewriter + Cursor": "Typewriter with blinking cursor",
+            "Zoom + Rotation": "Zoom in while rotating",
+            "Shake + Color": "Shake with color change",
+            "Reveal + Glow": "Reveal with glow effect"
+        };
+        return desc[tag] || "Click to preview this animation";
+    }
+
+    categories.forEach(cat => {
+        const card = document.createElement('div');
+        card.className = 'category-card';
+
+        const header = document.createElement('div');
+        header.className = 'category-header';
+        header.innerHTML = `
+            <h3>${cat.id}. ${cat.name}</h3>
+            <span class="count">${cat.count}</span>
+        `;
+
+        const body = document.createElement('div');
+        body.className = 'category-body';
+
+        cat.tags.forEach(tag => {
+            const span = document.createElement('span');
+            span.className = 'tag demo-tag';
+            span.textContent = tag;
+            span.dataset.tag = tag;
+            span.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const tagName = this.dataset.tag;
+                const emoji = getDemoEmoji(tagName);
+                const desc = getDemoDescription(tagName);
+                demoResult.className = 'demo-result active';
+                demoResult.innerHTML = `
+                    <div class="demo-content">
+                        <span class="emoji-big">${emoji}</span>
+                        <div>
+                            <strong style="color:#f1f5f9;">${tagName}</strong>
+                            <br>
+                            <span style="font-size:0.85rem; color:#94a3b8;">${desc}</span>
+                            <br>
+                            <span style="font-size:0.7rem; color:#64748b;">⚡ Simulated with CSS — in Remotion, use useCurrentFrame() + interpolate()</span>
+                        </div>
+                    </div>
+                `;
+                // Scroll to demo
+                demoResult.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            });
+            body.appendChild(span);
+        });
+
+        card.appendChild(header);
+        card.appendChild(body);
+        grid.appendChild(card);
+    });
+
+    // Initial demo — show first tag
+    setTimeout(() => {
+        const firstTag = document.querySelector('.demo-tag');
+        if (firstTag) firstTag.click();
+    }, 300);
+</script>
+
+</body>
+</html>
